@@ -1,4 +1,4 @@
-const CACHE_NAME = "dfwmeteo-v8";
+const CACHE_NAME = "dfwmeteo-v9";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

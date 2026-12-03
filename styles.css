@@ -112,6 +112,8 @@ html {
   min-width: 320px;
   scrollbar-gutter: stable;
   background: var(--bg);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -129,8 +131,8 @@ body {
   font-weight: 450;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 body::before {
