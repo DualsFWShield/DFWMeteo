@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <mask id="dfws-mono-cut-dfwmeteo">
+      <rect width="1024" height="1024" fill="black" />
+      <g fill="white">
+        <path d="M 622,258 A 118,118 0 1,1 552,470 A 92,92 0 1,0 622,258 Z" />
+      </g>
+      <g fill="black" stroke="black" stroke-width="28" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M 326,690 H 670 A 96,96 0 0,0 682,499 A 144,144 0 0,0 406,462 A 112,112 0 0,0 326,690 Z" />
+      </g>
+    </mask>
+  </defs>
+  <g fill="#FFFFFF" mask="url(#dfws-mono-cut-dfwmeteo)">
+    <rect width="1024" height="1024" />
+  </g>
+  <g fill="#FFFFFF">
+    <path d="M 326,690 H 670 A 96,96 0 0,0 682,499 A 144,144 0 0,0 406,462 A 112,112 0 0,0 326,690 Z" />
+  </g>
+</svg>

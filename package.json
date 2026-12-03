@@ -3,8 +3,17 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "DFWMeteo — Twelve skies. One forecast. Pure static web application.",
+  "description": "DFWMeteo — Twelve skies. One forecast. Pure static web application & Capacitor Android APK with Weather Widget.",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "sync:web": "node scripts/sync-www.js",
+    "cap:sync": "node scripts/sync-www.js && npx cap sync android && node scripts/apply-dfws-android.js"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "sharp": "^0.33.5"
   }
 }

@@ -1,9 +1,12 @@
-const CACHE_NAME = "dfwmeteo-v7";
+const CACHE_NAME = "dfwmeteo-v8";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./css/liquid-glass.css",
   "./manifest.webmanifest",
+  "./icon.svg",
+  "./icon-monochrome.svg",
   "./favicon.svg",
   "./icon-192.png",
   "./icon-512.png",
@@ -15,6 +18,7 @@ const STATIC_ASSETS = [
   "./fonts/instrument-serif-latin-ext.woff2",
   "./fonts/instrument-serif-latin-italic.woff2",
   "./js/app.js",
+  "./js/dfws-bridge.js",
   "./js/api.js",
   "./js/weather.js",
   "./js/consensus.js",

@@ -213,9 +213,9 @@ function loadPreferences() {
         ? "reduced"
         : "full";
   const urlTheme = new URLSearchParams(window.location.search).get("theme");
-  state.theme = ["aurora", "pixel", "nothing"].includes(urlTheme)
+  state.theme = ["aurora", "liquid-glass", "pixel", "nothing"].includes(urlTheme)
     ? urlTheme
-    : ["aurora", "pixel", "nothing"].includes(prefs.theme)
+    : ["aurora", "liquid-glass", "pixel", "nothing"].includes(prefs.theme)
       ? prefs.theme
       : "aurora";
   const urlRadar = new URLSearchParams(window.location.search).get("radar");
@@ -248,9 +248,16 @@ function applyPreferences() {
   if (themeColor) {
     themeColor.setAttribute(
       "content",
-      state.theme === "pixel" ? "#1d2554" : state.theme === "nothing" ? "#000000" : "#070b14",
+      state.theme === "pixel"
+        ? "#1d2554"
+        : state.theme === "nothing"
+          ? "#000000"
+          : state.theme === "liquid-glass"
+            ? "#081428"
+            : "#070b14",
     );
   }
+  window.DFWMeteoGlass?.syncTheme(state.theme);
 }
 
 function loadLastPlace() {
@@ -292,6 +299,14 @@ async function syncNativeWidget(place, weather) {
     const updated = weather?.current?.time
       ? formatHour(weather.current.time, state.locale)
       : "En direct";
+    const code = Number(weather?.current?.code ?? 0);
+    const isDay = weather?.current?.isDay !== false;
+    const feelsRaw = weather?.current?.apparent ?? rawTemp;
+    const feelsLike = feelsRaw != null ? `${Math.round(tempValue(feelsRaw, state.units))}°` : "--°";
+    const wind = weather?.current?.windSpeed != null ? formatWind(weather.current.windSpeed, state.units, state.locale) : "--";
+    const precipProb = weather?.current?.precipitationProbability != null
+      ? formatPercent(weather.current.precipitationProbability, state.locale)
+      : "--%";
 
     await widgetPlugin.updateWidget({
       city,
@@ -302,6 +317,13 @@ async function syncNativeWidget(place, weather) {
       highLow,
       consensus,
       updated,
+      code,
+      isDay,
+      units: state.units,
+      theme: state.theme,
+      feelsLike,
+      wind,
+      precipProb,
     });
   } catch (err) {
     console.warn("[dfwmeteo] Widget sync error:", err);
@@ -931,6 +953,9 @@ function headerMarkup() {
           ${uiIcon("navArrow", 15)}
           <span>${escapeHtml(name)}</span>
         </button>
+        <button class="icon-button nothing-settings-btn" data-action="open-switcher" aria-label="DFWApps" title="Suite DFWApps">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M 11 3.2 C 11 2.85 10.7 2.65 10.35 2.75 L 4.6 4.45 C 3.9 4.66 3.5 5.28 3.5 6.0 V 9.8 C 3.5 10.46 4.04 11 4.7 11 H 9.8 C 10.46 11 11 10.46 11 9.8 Z"/><path d="M 13 3.2 C 13 2.85 13.3 2.65 13.65 2.75 L 19.4 4.45 C 20.1 4.66 20.5 5.28 20.5 6.0 V 9.8 C 20.5 10.46 19.96 11 19.3 11 H 14.2 C 13.54 11 13 10.46 13 9.8 Z" opacity="0.72"/><path d="M 3.5 14.2 C 3.5 13.54 4.04 13 4.7 13 H 9.8 C 10.46 13 11 13.54 11 14.2 V 20.2 C 11 20.85 10.32 21.24 9.75 20.92 C 5.85 18.72 3.5 16.45 3.5 14.2 Z" opacity="0.72"/><path d="M 20.5 14.2 C 20.5 13.54 19.96 13 19.3 13 H 14.2 C 13.54 13 13 13.54 13 14.2 V 20.2 C 13 20.85 13.68 21.24 14.25 20.92 C 18.15 18.72 20.5 16.45 20.5 14.2 Z"/></svg>
+        </button>
         <button class="icon-button nothing-settings-btn" data-action="settings" aria-label="${escapeHtml(tr("nav.settings"))}" title="${escapeHtml(tr("nav.settings"))}">
           ${uiIcon("settings", 20)}
         </button>
@@ -966,6 +991,9 @@ function headerMarkup() {
         <button class="icon-button share-button" data-action="copy-link" aria-label="${escapeHtml(
           tr("footer.share"),
         )}" title="${escapeHtml(tr("footer.share"))}">${uiIcon("share", 17)}</button>
+        <button class="icon-button" data-action="open-switcher" aria-label="DFWApps" title="Suite DFWApps">
+          <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M 11 3.2 C 11 2.85 10.7 2.65 10.35 2.75 L 4.6 4.45 C 3.9 4.66 3.5 5.28 3.5 6.0 V 9.8 C 3.5 10.46 4.04 11 4.7 11 H 9.8 C 10.46 11 11 10.46 11 9.8 Z"/><path d="M 13 3.2 C 13 2.85 13.3 2.65 13.65 2.75 L 19.4 4.45 C 20.1 4.66 20.5 5.28 20.5 6.0 V 9.8 C 20.5 10.46 19.96 11 19.3 11 H 14.2 C 13.54 11 13 10.46 13 9.8 Z" opacity="0.72"/><path d="M 3.5 14.2 C 3.5 13.54 4.04 13 4.7 13 H 9.8 C 10.46 13 11 13.54 11 14.2 V 20.2 C 11 20.85 10.32 21.24 9.75 20.92 C 5.85 18.72 3.5 16.45 3.5 14.2 Z" opacity="0.72"/><path d="M 20.5 14.2 C 20.5 13.54 19.96 13 19.3 13 H 14.2 C 13.54 13 13 13.54 13 14.2 V 20.2 C 13 20.85 13.68 21.24 14.25 20.92 C 18.15 18.72 20.5 16.45 20.5 14.2 Z"/></svg>
+        </button>
         <button class="icon-button" data-action="settings" aria-label="${escapeHtml(
           tr("nav.settings"),
         )}" title="${escapeHtml(tr("nav.settings"))}">${uiIcon("settings", 18)}</button>
@@ -3048,6 +3076,7 @@ function renderApp(options = {}) {
     document.querySelectorAll(".card, .hero, .advisory-bar").forEach((element, index) => {
       element.style.setProperty("--reveal-index", String(index));
     });
+    window.DFWMeteoGlass?.afterRender(state.theme);
     setTimeout(() => {
       document.documentElement.classList.add("has-rendered");
     }, 750);
@@ -3581,7 +3610,7 @@ function settingsModalContent() {
         <div class="settings-label"><h3>${escapeHtml(tr("settings.appearance"))}</h3><p>${escapeHtml(
           tr("settings.appearanceSub"),
         )}</p></div>
-        <div class="option-grid option-grid--3">
+        <div class="option-grid option-grid--2">
           ${optionCard({
             action: "set-theme",
             attribute: "data-theme",
@@ -3590,6 +3619,15 @@ function settingsModalContent() {
             icon: "sparkles",
             title: tr("settings.themeAurora"),
             sub: tr("settings.themeAuroraSub"),
+          })}
+          ${optionCard({
+            action: "set-theme",
+            attribute: "data-theme",
+            value: "liquid-glass",
+            selected: state.theme === "liquid-glass",
+            icon: "droplet",
+            title: tr("settings.themeLiquidGlass"),
+            sub: tr("settings.themeLiquidGlassSub"),
           })}
           ${optionCard({
             action: "set-theme",
@@ -3611,6 +3649,22 @@ function settingsModalContent() {
           })}
         </div>
       </section>
+      ${
+        isCapacitorNative()
+          ? `<section class="settings-section">
+              <div class="settings-label"><h3>${escapeHtml(tr("settings.widget"))}</h3><p>${escapeHtml(
+                tr("settings.widgetSub"),
+              )}</p></div>
+              <button class="option-card" data-action="pin-widget">
+                <span class="option-icon">${uiIcon("layers", 18)}</span>
+                <span class="option-copy"><b>${escapeHtml(tr("settings.widgetPin"))}</b><small>${escapeHtml(
+                  tr("settings.widgetHint"),
+                )}</small></span>
+                <span class="option-check">${uiIcon("arrowUpRight", 15)}</span>
+              </button>
+            </section>`
+          : ""
+      }
       <section class="settings-section">
         <div class="settings-label"><h3>${escapeHtml(tr("settings.motion"))}</h3><p>${escapeHtml(
           tr("settings.motionSub"),
@@ -4610,7 +4664,10 @@ function toggleFavorite() {
 function setUnits(units) {
   state.units = units === "imperial" ? "imperial" : "metric";
   savePreferences();
-  if (state.weather) renderApp();
+  if (state.weather) {
+    renderApp();
+    syncNativeWidget(state.place, state.weather);
+  }
   if (state.modal) renderModal();
   requestAnimationFrame(() => {
     document.querySelector(`[data-action="set-units"][data-units="${state.units}"]`)?.focus();
@@ -4647,11 +4704,14 @@ function setMotion(value) {
 }
 
 function setTheme(value) {
-  state.theme = ["aurora", "pixel", "nothing"].includes(value) ? value : "aurora";
+  state.theme = ["aurora", "liquid-glass", "pixel", "nothing"].includes(value) ? value : "aurora";
   savePreferences();
   applyPreferences();
   if (state.modal) renderModal();
-  if (state.weather) renderApp();
+  if (state.weather) {
+    renderApp();
+    syncNativeWidget(state.place, state.weather);
+  }
   requestAnimationFrame(() => {
     document.querySelector(`[data-action="set-theme"][data-theme="${state.theme}"]`)?.focus();
   });
@@ -4862,6 +4922,16 @@ function handleAction(event) {
       break;
     case "set-theme":
       setTheme(actionElement.dataset.theme);
+      break;
+    case "open-switcher":
+      window.DFWMeteoGlass?.openSwitcher();
+      break;
+    case "pin-widget":
+      window.Capacitor?.Plugins?.DFWMeteoWidget?.requestPinWidget()
+        ?.then((res) => {
+          showToast(res?.requested ? tr("settings.widgetPinned") : tr("settings.widgetHint"), res?.requested ? "success" : "default");
+        })
+        ?.catch(() => showToast(tr("settings.widgetHint"), "default"));
       break;
     case "set-radar-source":
       setRadarSource(actionElement.dataset.radarSource);

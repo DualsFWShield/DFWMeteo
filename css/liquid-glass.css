@@ -1,0 +1,189 @@
+/* ==========================================================================
+   liquid-glass.css — Liquid Glass Theme for DFWMeteo (Apple HIG + DFWS-Core)
+   Scoped strictly to :root[data-theme="liquid-glass"]
+   ========================================================================== */
+
+:root[data-theme="liquid-glass"] {
+  --lg-sky-bg: linear-gradient(180deg, #071326 0%, #0a1b36 48%, #061020 100%);
+  --lg-aurora-a: rgba(56, 189, 248, 0.34);
+  --lg-aurora-b: rgba(129, 140, 248, 0.24);
+  --lg-aurora-c: rgba(16, 185, 129, 0.2);
+
+  --lg-glass-bar: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(12, 24, 46, 0.44) 55%, rgba(255, 255, 255, 0.08) 100%);
+  --lg-glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(11, 22, 42, 0.48) 54%, rgba(255, 255, 255, 0.05) 100%);
+  --lg-glass-control: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  --lg-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --lg-glass-border: rgba(255, 255, 255, 0.24);
+  --lg-glass-shadow: 0 18px 42px rgba(2, 8, 22, 0.42);
+}
+
+:root[data-theme="liquid-glass"] html {
+  background: #061020;
+}
+
+:root[data-theme="liquid-glass"] body {
+  background: var(--lg-sky-bg);
+  color: #f4f8ff;
+}
+
+:root[data-theme="liquid-glass"] body[data-weather="clear"][data-day="day"] {
+  --lg-sky-bg: linear-gradient(180deg, #0b2447 0%, #143b6d 46%, #0b1b36 100%);
+  --lg-aurora-a: rgba(250, 204, 21, 0.26);
+  --lg-aurora-b: rgba(56, 189, 248, 0.4);
+  --lg-aurora-c: rgba(14, 165, 233, 0.26);
+}
+
+:root[data-theme="liquid-glass"] body[data-weather="clear"][data-day="night"] {
+  --lg-sky-bg: linear-gradient(180deg, #050d1e 0%, #091734 50%, #040914 100%);
+  --lg-aurora-a: rgba(99, 102, 241, 0.34);
+  --lg-aurora-b: rgba(56, 189, 248, 0.24);
+  --lg-aurora-c: rgba(168, 85, 247, 0.22);
+}
+
+:root[data-theme="liquid-glass"] body[data-weather="partly"],
+:root[data-theme="liquid-glass"] body[data-weather="cloudy"] {
+  --lg-aurora-a: rgba(148, 163, 184, 0.3);
+  --lg-aurora-b: rgba(56, 189, 248, 0.28);
+  --lg-aurora-c: rgba(129, 140, 248, 0.22);
+}
+
+:root[data-theme="liquid-glass"] body[data-weather="rain"],
+:root[data-theme="liquid-glass"] body[data-weather="drizzle"] {
+  --lg-sky-bg: linear-gradient(180deg, #07162b 0%, #0c2647 50%, #050e1c 100%);
+  --lg-aurora-a: rgba(56, 189, 248, 0.38);
+  --lg-aurora-b: rgba(45, 212, 191, 0.26);
+  --lg-aurora-c: rgba(59, 130, 246, 0.32);
+}
+
+:root[data-theme="liquid-glass"] body[data-weather="snow"] {
+  --lg-sky-bg: linear-gradient(180deg, #0d1d36 0%, #172e50 50%, #0a1426 100%);
+  --lg-aurora-a: rgba(224, 242, 254, 0.34);
+  --lg-aurora-b: rgba(147, 197, 253, 0.32);
+  --lg-aurora-c: rgba(196, 181, 253, 0.24);
+}
+
+:root[data-theme="liquid-glass"] body[data-weather="thunder"] {
+  --lg-sky-bg: linear-gradient(180deg, #0a0b1e 0%, #17163b 50%, #060712 100%);
+  --lg-aurora-a: rgba(168, 85, 247, 0.36);
+  --lg-aurora-b: rgba(250, 204, 21, 0.22);
+  --lg-aurora-c: rgba(56, 189, 248, 0.24);
+}
+
+:root[data-theme="liquid-glass"] body::before {
+  background:
+    radial-gradient(ellipse 68% 52% at 10% -6%, var(--lg-aurora-a), transparent 68%),
+    radial-gradient(ellipse 56% 48% at 96% 8%, var(--lg-aurora-b), transparent 68%),
+    radial-gradient(ellipse 62% 50% at 50% 106%, var(--lg-aurora-c), transparent 70%);
+  opacity: 1;
+}
+
+/* Floating Translucent Liquid Glass Topbar */
+:root[data-theme="liquid-glass"] .topbar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 8px calc(14px + var(--safe-left));
+}
+
+:root[data-theme="liquid-glass"] .topbar-inner {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--lg-glass-bar);
+  border: 1px solid var(--lg-glass-border);
+  backdrop-filter: var(--dfws-lg-backdrop-filter, blur(26px) saturate(195%) brightness(1.08));
+  -webkit-backdrop-filter: var(--dfws-lg-backdrop-filter, blur(26px) saturate(195%) brightness(1.08));
+  box-shadow: var(--lg-glass-rim), var(--lg-glass-shadow);
+}
+
+/* Frosted Liquid Glass Hero, Cards, Advisory & Modal */
+:root[data-theme="liquid-glass"] .hero,
+:root[data-theme="liquid-glass"] .card,
+:root[data-theme="liquid-glass"] .advisory-bar,
+:root[data-theme="liquid-glass"] .data-banner,
+:root[data-theme="liquid-glass"] .modal-dialog {
+  background: var(--lg-glass-card);
+  border: 1px solid var(--lg-glass-border);
+  backdrop-filter: var(--dfws-lg-backdrop-filter, blur(24px) saturate(185%) brightness(1.06));
+  -webkit-backdrop-filter: var(--dfws-lg-backdrop-filter, blur(24px) saturate(185%) brightness(1.06));
+  box-shadow: var(--lg-glass-rim), var(--lg-glass-shadow);
+}
+
+:root[data-theme="liquid-glass"] .hero {
+  border-radius: 30px;
+}
+
+:root[data-theme="liquid-glass"] .card {
+  border-radius: 24px;
+}
+
+/* Tactile Glass Controls & Sliding Pills */
+:root[data-theme="liquid-glass"] .place-pill,
+:root[data-theme="liquid-glass"] .search-button,
+:root[data-theme="liquid-glass"] .unit-button,
+:root[data-theme="liquid-glass"] .icon-button,
+:root[data-theme="liquid-glass"] .fav-chip,
+:root[data-theme="liquid-glass"] .option-card,
+:root[data-theme="liquid-glass"] .segmented,
+:root[data-theme="liquid-glass"] .metric-switch {
+  background: var(--lg-glass-control);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme="liquid-glass"] .place-pill,
+:root[data-theme="liquid-glass"] .search-button,
+:root[data-theme="liquid-glass"] .unit-button,
+:root[data-theme="liquid-glass"] .icon-button,
+:root[data-theme="liquid-glass"] .fav-chip,
+:root[data-theme="liquid-glass"] .segmented,
+:root[data-theme="liquid-glass"] .metric-switch {
+  border-radius: 999px;
+}
+
+:root[data-theme="liquid-glass"] .option-card.is-selected {
+  border-color: rgba(143, 195, 255, 0.72);
+  background: linear-gradient(155deg, rgba(143, 195, 255, 0.22) 0%, rgba(56, 189, 248, 0.1) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 24px rgba(56, 189, 248, 0.18);
+}
+
+:root[data-theme="liquid-glass"] .segmented.has-sliding-pill > button,
+:root[data-theme="liquid-glass"] .metric-switch.has-sliding-pill > button {
+  position: relative;
+  z-index: 2;
+  border-radius: 999px;
+}
+
+:root[data-theme="liquid-glass"] .segmented.has-sliding-pill > button.is-active,
+:root[data-theme="liquid-glass"] .metric-switch.has-sliding-pill > button.is-active {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="liquid-glass"] .segmented.has-sliding-pill .dfws-sliding-pill,
+:root[data-theme="liquid-glass"] .metric-switch.has-sliding-pill .dfws-sliding-pill {
+  background: linear-gradient(180deg, rgba(143, 195, 255, 0.36) 0%, rgba(56, 189, 248, 0.2) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 4px 12px rgba(2, 132, 199, 0.24);
+}
+
+@media (max-width: 680px) {
+  :root[data-theme="liquid-glass"] .topbar {
+    padding: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left));
+  }
+
+  :root[data-theme="liquid-glass"] .topbar-inner {
+    border-radius: 22px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  :root[data-theme="liquid-glass"] .topbar-actions {
+    gap: 5px;
+  }
+
+  :root[data-theme="liquid-glass"] .search-button {
+    min-width: 38px;
+  }
+}
