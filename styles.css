@@ -112,7 +112,6 @@ html {
   min-width: 320px;
   scrollbar-gutter: stable;
   background: var(--bg);
-  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 
