@@ -4160,15 +4160,24 @@ function downloadWeatherData() {
     locale: state.locale,
     weather: state.weather,
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+  const json = JSON.stringify(payload, null, 2);
   const slug = String(state.place.name || "weather")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+  const filename = `dfwmeteo-${slug || "weather"}-${new Date().toISOString().slice(0, 10)}.json`;
+  const nativeSaver = window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.DFWSLauncher?.saveFile;
+  if (typeof nativeSaver === "function") {
+    nativeSaver({ filename, mimeType: "application/json", data: json, encoding: "utf8" })
+      .then(() => showToast(tr("data.downloaded"), "success"))
+      .catch(() => showToast("Erreur lors de l'export.", "error"));
+    return;
+  }
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
   link.href = url;
-  link.download = `dfwmeteo-${slug || "weather"}-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
